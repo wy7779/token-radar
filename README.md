@@ -30,6 +30,7 @@ shows a countdown.
 | Path | What it is |
 |---|---|
 | `main.ts` | The entrypoint the grader runs (`node main.ts`, Node 22, zero deps). Reads the snapshot, scores, writes `out/`. |
+| `.makefun/owner.json` | Payout wallet (dedicated submission wallet, public address only). |
 | `server.mjs` | Zero-dep static server for local viewing (`npm start`). |
 | `data/sample-protocols.json` | 46 real DefiLlama rows for offline self-tests (labelled sample). |
 | `data/protocols.json` | Full live snapshot (9.4 MB, 9,211 rows, fetched 2026-12-10) — local working file; keep out of the submitted repo or regenerate it, it is raw input, not code. |
@@ -117,22 +118,27 @@ on the same input produce identical `board.json` / `dossier.json`
   copied read-only): exit 0, outputs written 0644.
 - Server: `http://localhost:4173` serves all 6 pages + `board.json` (HTTP 200).
 
-## Submission checklist (NOT done — needs the user)
+## Submission checklist — repo public, pending make.fun submission
 
 - [ ] Download the official kit for `token-radar-01` and copy
       `vendor/makefun-board.ts` into `vendor/`; regenerate `dossier.json`
       with it (the kit's CLI also runs the entry checks).
 - [ ] Take the 3 screenshots with a browser: board, one protocol detail,
       one filtered view → `screenshots/`.
-- [ ] Create a **new public GitHub repo** (created after 2026-11-14T10:00Z),
-      MIT licence, `main.ts` at the root; push; note the commit SHA.
-- [ ] Add `.makefun/owner.json` with the payout wallet (user's Solana wallet
-      — **not provided yet; nothing wallet-related has been touched**).
+- [x] Public GitHub repo created: https://github.com/wy7779/token-radar
+      (created after 2026-11-14T10:00Z, MIT licence, `main.ts` at the root;
+      latest commit `e72c23ff75321bf6c58c8270a31e2f9ee57a046b` — will change
+      when `.makefun/owner.json` and this updated README are uploaded; use
+      the latest commit at submit time).
+- [x] `.makefun/owner.json` created locally with the payout wallet:
+      dedicated submission wallet `6tUnL2RpqVx5M7srXp8NaYdWXErmZkpYPkDLqkF7UTCX`
+      (private key file kept out of the repo, mode 600, never pasted
+      anywhere); pending upload to GitHub.
 - [ ] Bundle the agent transcripts that built this entry with the kit CLI
       and submit before **2026-12-14 10:00 UTC**. Max 5 submissions/day,
       10 total; the last one before the deadline is final.
 - [ ] After the result is posted, check the leaderboard / claim the prize
-      from the escrow (user's wallet required).
+      from the escrow (dedicated submission wallet required to claim).
 
-**Nothing has been submitted, pushed to GitHub, deployed publicly, or
-signed with any wallet.** This working copy is local-only.
+**Repo is public on GitHub; nothing has been submitted to make.fun or
+signed with any wallet yet.**
