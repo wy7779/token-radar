@@ -22,7 +22,7 @@ code{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:1
 ol.steps li{margin:6px 0}.badge{color:var(--gold);font-weight:700}
 footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:16px;text-align:center}
 </style><script>
-async function load(){const slug=new URLSearchParams(location.search).get('slug');const j=await (await fetch('./board.json')).json();const r=j.rows.find(x=>x.slug===slug);
+async function load(){const slug=new URLSearchParams(location.search).get('slug');const j=await (await fetch('../board.json')).json();const r=j.rows.find(x=>x.slug===slug);
 if(!r){document.getElementById('d').innerHTML='<p>Protocol not found. <a href="board.html">Back to the board</a>.</p>';return;}
 document.title=r.name+' — Token Launch Radar';
 document.getElementById('d').innerHTML=
