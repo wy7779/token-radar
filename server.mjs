@@ -31,7 +31,7 @@ const server = createServer((req, res) => {
   }
 });
 
-if (!existsSync(join(dir, "index.html"))) {
+if (!existsSync(join(dir, "index.html")) && !existsSync(join(dir, "dashboard", "index.html"))) {
   console.error("dashboard not built yet in " + dir + " — run `node main.ts` first (or `npm run dev`).");
   process.exit(1);
 }
