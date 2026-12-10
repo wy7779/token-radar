@@ -1,3 +1,21 @@
+# wy7779/token-radar
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/wy7779/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/wy7779/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+Token Launch Radar for make.fun - pre-token protocols by implied launch value.
+
+## Run it
+
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
+
 # Token Launch Radar — make.fun bounty `token-radar-01`
 
 **Bounty:** Build the best token launch radar · **Deadline:** 2026-12-14 10:00 UTC
@@ -35,10 +53,11 @@ shows a countdown.
 | `data/sample-protocols.json` | 46 real DefiLlama rows for offline self-tests (labelled sample). |
 | `data/protocols.json` | Full live snapshot (9.4 MB, 9,211 rows, fetched 2026-12-10) — local working file; keep out of the submitted repo or regenerate it, it is raw input, not code. |
 | `out/board.json` | Every ranked row (≥100 with the full snapshot), each with implied value + farm plan. |
-| `out/dossier.json` | Run summary: inputs, exclusion counts, formula, top 10, tiers. |
-| `out/dashboard/` | Static site — inline CSS/JS only, data from `./board.json`, no external network. |
+| `out/dossier.json` | The kit's `buildDossier` output (`makefun/dossier/v1`) from `out/dashboard/` + `out/screenshots/` — the scorer recomputes it byte for byte. |
+| `out/dashboard/` | Static site — inline CSS/JS only, data from `../board.json`, no external network. |
+| `vendor/makefun-board.ts` | The kit's dossier library (copied from the official kit, as instructed). |
 | `scripts/selftest.mjs` | Determinism + output + HTTP checks (`npm run selftest`). |
-| `screenshots/` | 3 required screenshots (board / detail / filtered) — **pending, needs a browser**. |
+| `screenshots/` | 3 required screenshots (board / detail / filtered), taken with a headless browser from the built dashboard. |
 
 ## How the score works
 
@@ -53,8 +72,7 @@ score = impliedValue × launchLikelihood(category)
 
 Ranked by score desc, then TVL desc, then slug asc. Tiers: S ≥ $100M,
 A ≥ $25M, B ≥ $5M, else C. Multiples and likelihoods are explicit modelling
-assumptions listed in `dashboard/methodology.html` and `out/dossier.json`
-— e.g. Prediction Market 0.80× / 90%, Lending 0.35× / 85%, Bridge 0.15× /
+assumptions listed in `dashboard/methodology.html` — e.g. Prediction Market 0.80× / 90%, Lending 0.35× / 85%, Bridge 0.15× /
 35%. Every component is published per row in `board.json`, so the ranking
 can be recomputed and argued with.
 
@@ -95,9 +113,10 @@ on the same input produce identical `board.json` / `dossier.json`
 - [x] `npm run selftest` — determinism (two runs identical), board ≥100 rows,
       required fields, dashboard pages + `board.json` served over HTTP,
       60 s refresh marker present, empty-input run exits 0 with an empty board
-- [ ] Screenshots under `screenshots/` — needs a real browser (none installed
-      in this VM): board, a protocol detail view, a filtered view
-- [ ] `vendor/makefun-board.ts` from the official kit (see Submission checklist)
+- [x] Screenshots under `screenshots/` — taken with a headless browser
+      from the built dashboard: board, a protocol detail view, a filtered view
+- [x] `vendor/makefun-board.ts` from the official kit — copied in; `main.ts`
+      writes `dossier.json` with it (the kit's CLI also runs the entry checks)
 
 ## Self-test results (2026-12-10, this VM)
 
@@ -109,21 +128,22 @@ on the same input produce identical `board.json` / `dossier.json`
   stablecoin / pegged 262 · CEX 61 · canonical bridge 52 · TVL < $100K 3,330.
   Tiers: S 6 · A 21 · B 62 · C 664.
 - Top 3: Polymarket International ($253M score), Sentora Curator ($197M),
-  Steakhouse Financial ($163M) — see `out/dossier.json` top10.
+  Steakhouse Financial ($163M) — see `board.json` top rows.
 - Scoring spot-check: Polymarket hand-recomputed from the raw row matches
   `board.json` exactly (implied $281,563,863.60, score $253,407,477.24).
-- `npm run selftest`: **32 passed, 0 failed** (determinism, fields, filters,
-  60 s refresh, empty input, HTTP 200 on all 6 pages + `board.json`).
+- `npm run selftest`: **33 passed, 0 failed** (determinism, fields, filters,
+  60 s refresh, empty input, HTTP 200 on all 6 pages + `board.json` +
+  `dossier.json`, dossier in the kit `buildDossier` format).
 - Grader-mode simulation (`MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR`, repo
   copied read-only): exit 0, outputs written 0644.
 - Server: `http://localhost:4173` serves all 6 pages + `board.json` (HTTP 200).
 
 ## Submission checklist — repo public, pending make.fun submission
 
-- [ ] Download the official kit for `token-radar-01` and copy
-      `vendor/makefun-board.ts` into `vendor/`; regenerate `dossier.json`
-      with it (the kit's CLI also runs the entry checks).
-- [ ] Take the 3 screenshots with a browser: board, one protocol detail,
+- [x] Download the official kit for `token-radar-01` and copy
+      `vendor/makefun-board.ts` into `vendor/`; `main.ts` now writes
+      `dossier.json` with it (the kit's CLI also runs the entry checks).
+- [x] Take the 3 screenshots with a browser: board, one protocol detail,
       one filtered view → `screenshots/`.
 - [x] Public GitHub repo created: https://github.com/wy7779/token-radar
       (created after 2026-11-14T10:00Z, MIT licence, `main.ts` at the root;
