@@ -23,7 +23,7 @@ ol.steps li{margin:6px 0}.badge{color:var(--gold);font-weight:700}
 footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:16px;text-align:center}
 </style><script>
 let DATA=[];
-async function load(){try{const r=await fetch('./board.json',{cache:'no-store'});const j=await r.json();DATA=j.rows;document.getElementById('meta').textContent='Data as of '+j.asOf+' · '+DATA.length+' rows · refreshed '+new Date().toLocaleTimeString();render();}catch(e){document.getElementById('meta').textContent='Could not load board.json — serve this folder over HTTP (see README).';}}
+async function load(){try{const r=await fetch('../board.json',{cache:'no-store'});const j=await r.json();DATA=j.rows;document.getElementById('meta').textContent='Data as of '+j.asOf+' · '+DATA.length+' rows · refreshed '+new Date().toLocaleTimeString();render();}catch(e){document.getElementById('meta').textContent='Could not load board.json — serve this folder over HTTP (see README).';}}
 function render(){const q=(document.getElementById('q').value||'').toLowerCase(),cat=document.getElementById('cat').value,ch=document.getElementById('chain').value,tier=document.getElementById('tier').value;
 const list=DATA.filter(r=>(!q||r.name.toLowerCase().includes(q)||r.slug.includes(q))&&(!cat||r.category===cat)&&(!ch||r.chains.includes(ch))&&(!tier||r.tier===tier)).slice(0,200);
 document.getElementById('count').textContent=list.length+' shown (top 200 cap)';
