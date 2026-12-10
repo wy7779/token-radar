@@ -43,7 +43,7 @@ check("no row has a token signal (sample spot-check)", board.rows.every((r) => r
 check("stablecoins / pegged assets excluded", board.rows.every((r) => r.name !== "USDD" && r.name !== "Binance Bitcoin" && r.name !== "WBTC"));
 check("sample board warns <100 rows", board.rows.length < 100, "sample is intentionally small");
 const dossier = JSON.parse(readFileSync(join(outA, "dossier.json"), "utf8"));
-check("dossier counts reconcile", dossier.counts.totalProtocols === dossier.counts.excludedHasToken + dossier.counts.excludedWrappedOrStaked + dossier.counts.excludedCex + (dossier.counts.excludedCanonicalBridge || 0) + dossier.counts.excludedLowTvl + dossier.counts.boardRows, JSON.stringify(dossier.counts));
+check("dossier is the kit buildDossier format", dossier.schema === "makefun/dossier/v1" && Array.isArray(dossier.images) && typeof dossier.text === "string" && dossier.text.includes("## Dashboard") && dossier.text.includes("### board.html"), "schema " + dossier.schema + ", " + (dossier.images || []).length + " images");
 
 // 3. Dashboard pages exist + contain the 60 s refresh
 for (const p of ["index.html", "board.html", "watchlist.html", "methodology.html", "detail.html", "about.html"]) {
@@ -69,7 +69,7 @@ check("empty input exits 0 with empty board", rE.status === 0 && emptyBoard !== 
 // 5. HTTP serve check (real server process + real requests)
 import { spawn } from "node:child_process";
 import http from "node:http";
-const serveDir = existsSync(join(ROOT, "out", "dashboard", "index.html")) ? join(ROOT, "out", "dashboard") : join(outA, "dashboard");
+const serveDir = existsSync(join(ROOT, "out", "board.json")) ? join(ROOT, "out") : outA;
 const get = (path) => new Promise((resolve) => {
   http.get({ host: "127.0.0.1", port: 4179, path }, (res) => {
     let body = "";
@@ -79,11 +79,11 @@ const get = (path) => new Promise((resolve) => {
 });
 const srvProc = spawn("node", ["server.mjs", "--dir", serveDir, "--port", "4179"], { cwd: ROOT });
 await new Promise((r) => setTimeout(r, 1200));
-for (const p of ["/", "/board.html", "/watchlist.html", "/methodology.html", "/detail.html", "/about.html", "/board.json"]) {
+for (const p of ["/dashboard/", "/dashboard/board.html", "/dashboard/watchlist.html", "/dashboard/methodology.html", "/dashboard/detail.html", "/dashboard/about.html", "/board.json", "/dossier.json"]) {
   const r = await get(p);
   check("HTTP 200 " + p, r.status === 200, "status " + r.status);
 }
-const idxBody = (await get("/")).body;
+const idxBody = (await get("/dashboard/")).body;
 check("served home lists top protocols", idxBody.includes("Token Launch") && idxBody.length > 2000, idxBody.length + " bytes");
 srvProc.kill();
 await new Promise((r) => setTimeout(r, 300));
